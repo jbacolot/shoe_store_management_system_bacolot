@@ -17,8 +17,9 @@ return new class extends Migration
             $table->foreignId('shoe_id')->constrained()->onDelete('cascade');
             $table->integer('quantity');
             $table->date('order_date');
-            $table->decimal('total_cost');
+            $table->decimal('total_cost', 10, 2);
             $table->string('order_status');
+            
             $table->timestamps();
         });
     }

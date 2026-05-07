@@ -10,8 +10,13 @@ class Payment extends Model
         'order_id',
         'amount_paid',
         'remaining_balance',
-        'paymemt_method',
+        'payment_method',
         'payment_date',
         'payment_status',
     ];
+
+    public function order()
+{
+    return $this->belongsTo(Order::class);
+}
 }

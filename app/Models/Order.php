@@ -7,12 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 class Order extends Model
 {
     protected $fillable = [
-        'customer',
+        'customer_name',
         'shoe_id',
         'quantity',
-        'date',
+        'order_date',
         'total_cost',
-        'status',
+        'order_status',
 
     ];
+
+    public function shoe()
+{
+    return $this->belongsTo(Shoe::class);
 }
+}
+

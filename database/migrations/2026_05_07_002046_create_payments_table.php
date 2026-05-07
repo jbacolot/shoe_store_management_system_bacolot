@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('order_id')->constrained()->onDelete('cascade'); 
-            $table->decimal('amount_paid');
-            $table->decimal('remaining_balance');
-            $table->string('payment_method');
-            $table->date('payment_date');
+            $table->decimal('amount_paid', 10, 2);
+            $table->decimal('remaining_balance', 10, 2);
+            $table->string('payment_method')->nullable();
+            $table->date('payment_date')->nullable();
             $table->string('payment_status');
             $table->timestamps();
         });

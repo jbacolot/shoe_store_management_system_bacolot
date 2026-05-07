@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('color');
             $table->integer('size');
             $table->integer('stock');
-            $table->decimal('price');
+            $table->decimal('price', 10, 2);
             $table->string('description');
             $table->timestamps();
         });
